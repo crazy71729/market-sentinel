@@ -62,12 +62,23 @@ export const mockNews: NewsItem[] = [
   }
 ];
 
-export const getMockNews = async (category?: string): Promise<NewsItem[]> => {
-  // 模擬網路延遲
-  await new Promise(resolve => setTimeout(resolve, 800));
-  
-  if (category && category !== 'All') {
-    return mockNews.filter(news => news.category === category);
+export const getNews = async (category?: string): Promise<NewsItem[]> => {
+  try {
+    const response = await fetch('http://localhost:3000/api/news');
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    const allNews: NewsItem[] = await response.json();
+    
+    if (category && category !== 'All') {
+      return allNews.filter(news => news.category === category);
+    }
+    return allNews;
+  } catch (error) {
+    console.error("Could not fetch real news, falling back to mock data", error);
+    if (category && category !== 'All') {
+      return mockNews.filter(news => news.category === category);
+    }
+    return mockNews;
   }
-  return mockNews;
 };

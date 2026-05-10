@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import Header from '../components/Header';
 import FilterBar from '../components/FilterBar';
 import NewsCard from '../components/NewsCard';
-import { getMockNews, type NewsItem } from '../services/mockDataService';
+import { getNews, type NewsItem } from '../services/mockDataService';
 import { Loader2 } from 'lucide-react';
 
 const Dashboard = () => {
@@ -14,7 +14,7 @@ const Dashboard = () => {
     const fetchNews = async () => {
       setLoading(true);
       try {
-        const data = await getMockNews(activeCategory);
+        const data = await getNews(activeCategory);
         setNews(data);
       } catch (error) {
         console.error('Failed to fetch news', error);
